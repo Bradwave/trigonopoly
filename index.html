@@ -13,21 +13,23 @@
 
     <!--link rel="icon" type="image/svg" href="imgs/icons/person_raised_hand.svg"-->
     <link rel="stylesheet" href="css/clear-days.css">
-    <link rel="stylesheet" href="css/fonts/noto.css">
-    <link rel="stylesheet" href="css/icons/material-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Mono:wght@400;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,architecture,close,fullscreen,fullscreen_exit,grid_4x4,pause,play_arrow,refresh,remove,restart_alt,skip_next,skip_previous">
 
     <!-- MathJax -->
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
-        MathJax = {
+        window.MathJax = {
             loader: { load: ['[tex]/mathtools', '[tex]/newcommand'] },
             tex: {
                 packages: { '[+]': ['mathtools', 'newcommand'] },
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
                 tags: 'ams',
             }
-        }
+        };
     </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 
 <body>
@@ -49,37 +51,37 @@
                     <canvas id="points-trigonopoly-canvas" name="plot" class="plot stacked">
                     </canvas>
                     <!-- Zoom out button -->
-                    <button id="trigonopoly-plot-zoom-out" class="plot-control round-button zoom-in">
+                    <button id="trigonopoly-plot-zoom-out" class="plot-control round-button zoom-in" title="Zoom out">
                         <span class="material-symbols-rounded bold-button">
                             remove
                         </span>
                     </button>
                     <!-- Zoom in button -->
-                    <button id="trigonopoly-plot-zoom-in" class="plot-control round-button zoom-out">
+                    <button id="trigonopoly-plot-zoom-in" class="plot-control round-button zoom-out" title="Zoom in">
                         <span class="material-symbols-rounded bold-button">
                             add
                         </span>
                     </button>
                     <!-- Plot refresh button -->
-                    <button id="trigonopoly-plot-refresh" class="plot-control round-button plot-refresh">
+                    <button id="trigonopoly-plot-refresh" class="plot-control round-button plot-refresh" title="Reset view">
                         <span class="material-symbols-rounded">
                             refresh
                         </span>
                     </button>
                     <!-- Toggle grid button -->
-                    <button id="trigonopoly-plot-toggle-grid" class="plot-control round-button toggle-grid">
+                    <button id="trigonopoly-plot-toggle-grid" class="plot-control round-button toggle-grid" title="Toggle grid">
                         <span class="material-symbols-rounded grid-icon">
                             grid_4x4
                         </span>
                     </button>
                     <!-- Toggle epicycles -->
-                    <button id="trigonopoly-plot-toggle-epicycles" class="plot-control round-button toggle-epicycles">
+                    <button id="trigonopoly-plot-toggle-epicycles" class="plot-control round-button toggle-epicycles" title="Toggle epicycles">
                         <span class="material-symbols-rounded grid-icon">
                             architecture
                         </span>
                     </button>
                     <!-- Toggle full screen button -->
-                    <button id="trigonopoly-plot-toggle-fullscreen" class="plot-control round-button fullscreen">
+                    <button id="trigonopoly-plot-toggle-fullscreen" class="plot-control round-button fullscreen" title="Fullscreen">
                         <span id="trigonopoly-plot-toggle-fullscreen-icon" class="material-symbols-rounded">
                             fullscreen
                         </span>
@@ -91,165 +93,176 @@
                 <!-- Sliders panel, it puts the slider in column -->
                 <div id="trigonopoly-plot-sliders-panel"
                     class="vertical-options-panel-group plot-sliders-panel midsize">
-                    <!-- Group comprised of play/pause button and param value -->
-                    <div class="plot-slider-controls-group">
-                        <!-- Play/pause button -->
-                        <button id="play-button" class="round-button glass-grey slider-control ">
-                            <span id="play-icon" class="material-symbols-rounded">
-                                pause
-                            </span>
-                        </button>
-                        <!-- Previous button -->
-                        <button id="previous-button" class="round-button glass-grey slider-control ">
-                            <span id="previous-icon" class="material-symbols-rounded">
-                                skip_previous
-                            </span>
-                        </button>
-                        <!-- Next button -->
-                        <button id="next-button" class="round-button glass-grey slider-control ">
-                            <span id="next-icon" class="material-symbols-rounded">
-                                skip_next
-                            </span>
-                        </button>
-                    </div>
-                    <!--div class="small-separator"></div>
-                    <div class="plot-slider-group">
+                    <!-- Transport + symbolic formula -->
+                    <div class="slider-toolbar">
                         <div class="plot-slider-controls-group">
-                            <span class="freq-label">$n$</span>
-                            <span class="slider-label">$r_n$</span>
-                            <span class="slider-label">$\theta_n$</span>
+                            <button id="play-button" class="round-button glass-grey slider-control" title="Play / Pause">
+                                <span id="play-icon" class="material-symbols-rounded">pause</span>
+                            </button>
+                            <button id="previous-button" class="round-button glass-grey slider-control" title="Step back">
+                                <span id="previous-icon" class="material-symbols-rounded">skip_previous</span>
+                            </button>
+                            <button id="next-button" class="round-button glass-grey slider-control" title="Step forward">
+                                <span id="next-icon" class="material-symbols-rounded">skip_next</span>
+                            </button>
+                            <button id="reset-all-button" class="round-button glass-grey slider-control" title="Zero all">
+                                <span class="material-symbols-rounded">restart_alt</span>
+                            </button>
                         </div>
-                    </div-->
+                        <div class="formula-pill">$\sum r_n e^{i(nt+\theta_n)}$</div>
+                    </div>
+
+                    <!-- Minimal symbolic column header -->
+                    <div class="harmonic-header">
+                        <span class="col-n">$n$</span>
+                        <span class="col-r">$r_n$</span>
+                        <span class="col-theta">$\theta_n$</span>
+                        <span class="col-clear"></span>
+                    </div>
+
                     <!-- Sliders panel group for param "c_{-3}" -->
-                    <div id="trigonopoly-param-c_{-3}-group" class="plot-slider-group">
-                        <!-- Group comprised of the param value and the actual slider -->
-                        <div class="plot-slider-controls-group">
-                            <!-- Frequency label -->
-                            <div class="plot-slider-freq-label">
+                    <div id="trigonopoly-param-c_{-3}-group" class="plot-slider-group harmonic-row dir-cw">
+                        <div class="harmonic-grid">
+                            <div class="plot-slider-freq-label freq-cw" title="n = -3 (↻)">
                                 <span id="trigonopoly-param-c_{-3}-freq-label" class="plot-slider-value">-3</span>
                             </div>
-                            <!-- Radius slider -->
-                            <div class="plot-slider-value-container">
-                                <span id="trigonopoly-param-c_{-3}-value" class="plot-slider-value">$0$</span>
+                            <div class="slider-cell">
+                                <div class="plot-slider-value-container">
+                                    <span id="trigonopoly-param-c_{-3}-value" class="plot-slider-value">$0$</span>
+                                </div>
+                                <input id="trigonopoly-param-c_{-3}" class="plot-slider" type="range" min="0" max="5" value="0" step="0.01" aria-label="r_-3">
                             </div>
-                            <input id="trigonopoly-param-c_{-3}" class="plot-slider" type="range" min="0" max="5"
-                                value="0" step="0.01">
-                            <!-- Phase slider -->
-                            <div class="plot-slider-value-container">
-                                <span id="trigonopoly-param-c_{-3}-phase-value" class="plot-slider-value">$0$</span>
+                            <div class="slider-cell">
+                                <div class="plot-slider-value-container">
+                                    <span id="trigonopoly-param-c_{-3}-phase-value" class="plot-slider-value">$0$</span>
+                                </div>
+                                <input id="trigonopoly-param-c_{-3}-phase" class="plot-slider" type="range" min="0" max="6.28" value="0" step="0.01" aria-label="theta_-3">
                             </div>
-                            <input id="trigonopoly-param-c_{-3}-phase" class="plot-slider" type="range" min="0"
-                                max="6.28" value="0" step="0.01">
+                            <button id="trigonopoly-param-c_{-3}-clear" type="button" class="row-clear-btn" title="0">
+                                <span class="material-symbols-rounded">close</span>
+                            </button>
                         </div>
                     </div>
+
                     <!-- Sliders panel group for param "c_{-2}" -->
-                    <div id="trigonopoly-param-c_{-2}-group" class="plot-slider-group">
-                        <!-- Group comprised of the param value and the actual slider -->
-                        <div class="plot-slider-controls-group">
-                            <!-- Frequency label -->
-                            <div class="plot-slider-freq-label">
+                    <div id="trigonopoly-param-c_{-2}-group" class="plot-slider-group harmonic-row dir-cw">
+                        <div class="harmonic-grid">
+                            <div class="plot-slider-freq-label freq-cw" title="n = -2 (↻)">
                                 <span id="trigonopoly-param-c_{-2}-freq-label" class="plot-slider-value">-2</span>
                             </div>
-                            <!-- Radius slider -->
-                            <div class="plot-slider-value-container">
-                                <span id="trigonopoly-param-c_{-2}-value" class="plot-slider-value">$0$</span>
+                            <div class="slider-cell">
+                                <div class="plot-slider-value-container">
+                                    <span id="trigonopoly-param-c_{-2}-value" class="plot-slider-value">$0$</span>
+                                </div>
+                                <input id="trigonopoly-param-c_{-2}" class="plot-slider" type="range" min="0" max="5" value="0" step="0.01" aria-label="r_-2">
                             </div>
-                            <input id="trigonopoly-param-c_{-2}" class="plot-slider" type="range" min="0" max="5"
-                                value="0" step="0.01">
-                            <!-- Phase slider -->
-                            <div class="plot-slider-value-container">
-                                <span id="trigonopoly-param-c_{-2}-phase-value" class="plot-slider-value">$0$</span>
+                            <div class="slider-cell">
+                                <div class="plot-slider-value-container">
+                                    <span id="trigonopoly-param-c_{-2}-phase-value" class="plot-slider-value">$0$</span>
+                                </div>
+                                <input id="trigonopoly-param-c_{-2}-phase" class="plot-slider" type="range" min="0" max="6.28" value="0" step="0.01" aria-label="theta_-2">
                             </div>
-                            <input id="trigonopoly-param-c_{-2}-phase" class="plot-slider" type="range" min="0"
-                                max="6.28" value="0" step="0.01">
+                            <button id="trigonopoly-param-c_{-2}-clear" type="button" class="row-clear-btn" title="0">
+                                <span class="material-symbols-rounded">close</span>
+                            </button>
                         </div>
                     </div>
+
                     <!-- Sliders panel group for param "c_{-1}" -->
-                    <div id="trigonopoly-param-c_{-1}-group" class="plot-slider-group">
-                        <!-- Group comprised of the param value and the actual slider -->
-                        <div class="plot-slider-controls-group">
-                            <!-- Frequency label -->
-                            <div class="plot-slider-freq-label">
+                    <div id="trigonopoly-param-c_{-1}-group" class="plot-slider-group harmonic-row dir-cw">
+                        <div class="harmonic-grid">
+                            <div class="plot-slider-freq-label freq-cw" title="n = -1 (↻)">
                                 <span id="trigonopoly-param-c_{-1}-freq-label" class="plot-slider-value">-1</span>
                             </div>
-                            <!-- Actual slider -->
-                            <div class="plot-slider-value-container">
-                                <span id="trigonopoly-param-c_{-1}-value" class="plot-slider-value">$1$</span>
+                            <div class="slider-cell">
+                                <div class="plot-slider-value-container">
+                                    <span id="trigonopoly-param-c_{-1}-value" class="plot-slider-value">$1$</span>
+                                </div>
+                                <input id="trigonopoly-param-c_{-1}" class="plot-slider" type="range" min="0" max="5" value="1" step="0.01" aria-label="r_-1">
                             </div>
-                            <input id="trigonopoly-param-c_{-1}" class="plot-slider" type="range" min="0" max="5"
-                                value="1" step="0.01">
-                            <!-- Phase slider -->
-                            <div class="plot-slider-value-container">
-                                <span id="trigonopoly-param-c_{-1}-phase-value" class="plot-slider-value">$0$</span>
+                            <div class="slider-cell">
+                                <div class="plot-slider-value-container">
+                                    <span id="trigonopoly-param-c_{-1}-phase-value" class="plot-slider-value">$0$</span>
+                                </div>
+                                <input id="trigonopoly-param-c_{-1}-phase" class="plot-slider" type="range" min="0" max="6.28" value="0" step="0.01" aria-label="theta_-1">
                             </div>
-                            <input id="trigonopoly-param-c_{-1}-phase" class="plot-slider" type="range" min="0"
-                                max="6.28" value="0" step="0.01">
+                            <button id="trigonopoly-param-c_{-1}-clear" type="button" class="row-clear-btn" title="0">
+                                <span class="material-symbols-rounded">close</span>
+                            </button>
                         </div>
                     </div>
+
+                    <div class="harmonic-divider" aria-hidden="true"></div>
+
                     <!-- Sliders panel group for param "c_{+1}" -->
-                    <div id="trigonopoly-param-c_{+1}-group" class="plot-slider-group">
-                        <!-- Group comprised of the param value and the actual slider -->
-                        <div class="plot-slider-controls-group">
-                            <!-- Frequency label -->
-                            <div class="plot-slider-freq-label">
+                    <div id="trigonopoly-param-c_{+1}-group" class="plot-slider-group harmonic-row dir-ccw">
+                        <div class="harmonic-grid">
+                            <div class="plot-slider-freq-label freq-ccw" title="n = +1 (↺)">
                                 <span id="trigonopoly-param-c_{+1}-freq-label" class="plot-slider-value">+1</span>
                             </div>
-                            <!-- Actual slider -->
-                            <div class="plot-slider-value-container">
-                                <span id="trigonopoly-param-c_{+1}-value" class="plot-slider-value">$1$</span>
+                            <div class="slider-cell">
+                                <div class="plot-slider-value-container">
+                                    <span id="trigonopoly-param-c_{+1}-value" class="plot-slider-value">$1$</span>
+                                </div>
+                                <input id="trigonopoly-param-c_{+1}" class="plot-slider" type="range" min="0" max="5" value="1" step="0.01" aria-label="r_+1">
                             </div>
-                            <input id="trigonopoly-param-c_{+1}" class="plot-slider" type="range" min="0" max="5"
-                                value="1" step="0.01">
-                            <!-- Phase slider -->
-                            <div class="plot-slider-value-container">
-                                <span id="trigonopoly-param-c_{+1}-phase-value" class="plot-slider-value">$0$</span>
+                            <div class="slider-cell">
+                                <div class="plot-slider-value-container">
+                                    <span id="trigonopoly-param-c_{+1}-phase-value" class="plot-slider-value">$0$</span>
+                                </div>
+                                <input id="trigonopoly-param-c_{+1}-phase" class="plot-slider" type="range" min="0" max="6.28" value="0" step="0.01" aria-label="theta_+1">
                             </div>
-                            <input id="trigonopoly-param-c_{+1}-phase" class="plot-slider" type="range" min="0"
-                                max="6.28" value="0" step="0.01">
+                            <button id="trigonopoly-param-c_{+1}-clear" type="button" class="row-clear-btn" title="0">
+                                <span class="material-symbols-rounded">close</span>
+                            </button>
                         </div>
                     </div>
+
                     <!-- Sliders panel group for param "c_{+2}" -->
-                    <div id="trigonopoly-param-c_{+2}-group" class="plot-slider-group">
-                        <!-- Group comprised of the param value and the actual slider -->
-                        <div class="plot-slider-controls-group">
-                            <!-- Frequency label -->
-                            <div class="plot-slider-freq-label">
+                    <div id="trigonopoly-param-c_{+2}-group" class="plot-slider-group harmonic-row dir-ccw">
+                        <div class="harmonic-grid">
+                            <div class="plot-slider-freq-label freq-ccw" title="n = +2 (↺)">
                                 <span id="trigonopoly-param-c_{+2}-freq-label" class="plot-slider-value">+2</span>
                             </div>
-                            <!-- Actual slider -->
-                            <div class="plot-slider-value-container">
-                                <span id="trigonopoly-param-c_{+2}-value" class="plot-slider-value">$1$</span>
+                            <div class="slider-cell">
+                                <div class="plot-slider-value-container">
+                                    <span id="trigonopoly-param-c_{+2}-value" class="plot-slider-value">$1$</span>
+                                </div>
+                                <input id="trigonopoly-param-c_{+2}" class="plot-slider" type="range" min="0" max="5" value="1" step="0.01" aria-label="r_+2">
                             </div>
-                            <input id="trigonopoly-param-c_{+2}" class="plot-slider" type="range" min="0" max="5"
-                                value="1" step="0.01">
-                            <!-- Phase slider -->
-                            <div class="plot-slider-value-container">
-                                <span id="trigonopoly-param-c_{+2}-phase-value" class="plot-slider-value">$0$</span>
+                            <div class="slider-cell">
+                                <div class="plot-slider-value-container">
+                                    <span id="trigonopoly-param-c_{+2}-phase-value" class="plot-slider-value">$0$</span>
+                                </div>
+                                <input id="trigonopoly-param-c_{+2}-phase" class="plot-slider" type="range" min="0" max="6.28" value="0" step="0.01" aria-label="theta_+2">
                             </div>
-                            <input id="trigonopoly-param-c_{+2}-phase" class="plot-slider" type="range" min="0"
-                                max="6.28" value="0" step="0.01">
+                            <button id="trigonopoly-param-c_{+2}-clear" type="button" class="row-clear-btn" title="0">
+                                <span class="material-symbols-rounded">close</span>
+                            </button>
                         </div>
                     </div>
+
                     <!-- Sliders panel group for param "c_{+3}" -->
-                    <div id="trigonopoly-param-c_{+3}-group" class="plot-slider-group">
-                        <!-- Group comprised of the param value and the actual slider -->
-                        <div class="plot-slider-controls-group">
-                            <!-- Frequency label -->
-                            <div class="plot-slider-freq-label">
+                    <div id="trigonopoly-param-c_{+3}-group" class="plot-slider-group harmonic-row dir-ccw">
+                        <div class="harmonic-grid">
+                            <div class="plot-slider-freq-label freq-ccw" title="n = +3 (↺)">
                                 <span id="trigonopoly-param-c_{+3}-freq-label" class="plot-slider-value">+3</span>
                             </div>
-                            <!-- Actual slider -->
-                            <div class="plot-slider-value-container">
-                                <span id="trigonopoly-param-c_{+3}-value" class="plot-slider-value">$0$</span>
+                            <div class="slider-cell">
+                                <div class="plot-slider-value-container">
+                                    <span id="trigonopoly-param-c_{+3}-value" class="plot-slider-value">$0$</span>
+                                </div>
+                                <input id="trigonopoly-param-c_{+3}" class="plot-slider" type="range" min="0" max="5" value="0" step="0.01" aria-label="r_+3">
                             </div>
-                            <input id="trigonopoly-param-c_{+3}" class="plot-slider" type="range" min="0" max="5"
-                                value="0" step="0.01">
-                            <!-- Phase slider -->
-                            <div class="plot-slider-value-container">
-                                <span id="trigonopoly-param-c_{+3}-phase-value" class="plot-slider-value">$0$</span>
+                            <div class="slider-cell">
+                                <div class="plot-slider-value-container">
+                                    <span id="trigonopoly-param-c_{+3}-phase-value" class="plot-slider-value">$0$</span>
+                                </div>
+                                <input id="trigonopoly-param-c_{+3}-phase" class="plot-slider" type="range" min="0" max="6.28" value="0" step="0.01" aria-label="theta_+3">
                             </div>
-                            <input id="trigonopoly-param-c_{+3}-phase" class="plot-slider" type="range" min="0"
-                                max="6.28" value="0" step="0.01">
+                            <button id="trigonopoly-param-c_{+3}-clear" type="button" class="row-clear-btn" title="0">
+                                <span class="material-symbols-rounded">close</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -274,4 +287,5 @@
     <script src="js/src/plots/plot-structure.js"></script>
     <script src="js/src/plots/trigonopoly-plot.js"></script>
     <script src="js/src/plots/plots-manager.js"></script>
+    <script src="js/src/slider-ux.js"></script>
 </body>
