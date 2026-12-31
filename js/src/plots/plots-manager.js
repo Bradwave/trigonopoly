@@ -23,40 +23,52 @@ let plotsManager = new function () {
 
     let canvases = [...document.getElementsByName("plot")];
 
+    /**
+     * Colors that depend on the theme (css/theme.css).
+     */
+    const themeColors = () => ({
+        clockwiseColor: getCssVariable("crimson-red"),
+        counterclockwiseColor: getCssVariable("accent"),
+        pathColor: getCssVariable("plot-path"),
+        pathActiveColor: getCssVariable("plot-path-active"),
+        backgroundColor: getCssVariable("plot-background"),
+        axisColor: getCssVariable("plot-grid"),
+        gridColor: getCssVariable("plot-grid"),
+        secondaryGridColor: getCssVariable("plot-secondary-grid")
+    });
+
     function init() {
         // Init plots here
-        plots.set('trigonopoly', new trigonopolyPlot("trigonopoly",
-            {
-                viewportCenter: { x: 0, y: 0 },
-                initialPixelsPerUnit: 100,
-                parameters: [
-                    { id: "c_{-3}", freq: -3 },
-                    { id: "c_{-2}", freq: -2 },
-                    { id: "c_{-1}", freq: -1 },
-                    { id: "c_{+1}", freq: +1 },
-                    { id: "c_{+2}", freq: +2 },
-                    { id: "c_{+3}", freq: +3 },
-                ],
-                labelSize: 15,
-                clockwiseColor: getCssVariable("crimson-red"),
-                counterclockwiseColor: getCssVariable("accent"),
-                vectorWidth: 4,
-                arrowSize: 20,
-                epicycleWidth: 2,
-                pathColor: "#888888",
-                pathActiveColor: "#444444",
-                pathWidth: 5,
-                backgroundColor: getCssVariable("incredibly-light-accent"),
-                axisColor: getCssVariable("highlight"),
-                axisLineWidth: 3,
-                gridColor: getCssVariable("highlight"),
-                gridLineWidth: 1,
-                secondaryGridColor: getCssVariable("transparent-highlight"),
-                secondaryGridLineWidth: 1
-            }));
+        const options = {
+            viewportCenter: { x: 0, y: 0 },
+            initialPixelsPerUnit: 100,
+            parameters: [
+                { id: "c_{-3}", freq: -3 },
+                { id: "c_{-2}", freq: -2 },
+                { id: "c_{-1}", freq: -1 },
+                { id: "c_{+1}", freq: +1 },
+                { id: "c_{+2}", freq: +2 },
+                { id: "c_{+3}", freq: +3 },
+            ],
+            labelSize: 15,
+            vectorWidth: 4,
+            arrowSize: 20,
+            epicycleWidth: 2,
+            pathWidth: 5,
+            axisLineWidth: 3,
+            gridLineWidth: 1,
+            secondaryGridLineWidth: 1,
+            ...themeColors()
+        };
+        plots.set('trigonopoly', new trigonopolyPlot("trigonopoly", options));
 
         plots.forEach((plot) => {
             plot.drawPlot();
+        });
+
+        window.addEventListener("themechange", () => {
+            Object.assign(options, themeColors());
+            plots.forEach(plot => plot.drawPlot());
         });
     }
 

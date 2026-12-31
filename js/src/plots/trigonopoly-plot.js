@@ -653,7 +653,7 @@ let trigonopolyPlot = function (id, options) {
 
                 // Changes the icon
                 document.getElementById(id + "-plot-toggle-fullscreen-icon").innerText =
-                    isFullscreen ? "fullscreen_exit" : "fullscreen";
+                    isFullscreen ? "close_fullscreen" : "open_in_full";
 
                 // Stores the fullscreen and original container
                 let fullscreenContainer = document.getElementById("fullscreen-container");

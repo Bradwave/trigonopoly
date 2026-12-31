@@ -1,0 +1,64 @@
+/* Dark theme, and the two buttons that change theme and go full screen. Loaded after clear-days.css.
+   The same file in freehandfourier, complexp and trigonopoly */
+
+:root {
+    color-scheme: light;
+    /* The colors of the canvases: plots-manager.js reads them again when the theme changes */
+    --plot-background: var(--incredibly-light-accent);
+    --plot-grid: #ffffff;
+    --plot-secondary-grid: #ffffff6e;
+    --plot-path: #888888;
+    --plot-path-active: #444444;
+    --plot-point: #000000;
+    --plot-aid: #666666;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #0f1215;
+    --accent: #3b9bf0;
+    --crimson-red: #ee5a44;
+    --primary: #ffffff;
+    --primary-rbg: 255, 255, 255;
+    --secondary: #d3d8dc;
+    --incredibly-light-accent: #1d262e;
+    --transparent-highlight: #ffffff1c;
+    --light-grey: #434c54;
+    --mildly-transparent-light-grey: #ffffff1a;
+    --transparent-light-grey: #ffffff0f;
+    --light-mid-grey: #8b959d;
+    --mid-grey: #bfc6cb;
+    --transparent-mid-grey: #ffffff20;
+    --dark-grey: #eef1f3;
+    --plot-grid: #546676;
+    --plot-secondary-grid: #54667652;
+    --plot-path: #87919a;
+    --plot-path-active: #dfe4e8;
+    --plot-point: #ffffff;
+    --plot-aid: #a9b2b9;
+}
+
+[data-theme="dark"] button.glass-grey {
+    color: var(--dark-grey);
+}
+
+[data-theme="dark"] .loader.plot,
+[data-theme="dark"] .loader.general {
+    border-left-color: #ffffff90;
+}
+
+/* Bottom left corner of the plot, in line with the button that expands it */
+button.view-theme,
+button.view-full {
+    bottom: var(--options-margin);
+    left: var(--options-margin);
+    user-select: none;
+}
+
+button.view-full {
+    left: calc(var(--options-margin) + var(--button-diameter) + var(--options-small-gap));
+}
+
+button.view-full[hidden] {
+    display: none;
+}

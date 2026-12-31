@@ -16,7 +16,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Mono:wght@400;600&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,architecture,close,fullscreen,fullscreen_exit,grid_4x4,pause,play_arrow,refresh,remove,restart_alt,skip_next,skip_previous">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,architecture,close,close_fullscreen,grid_4x4,open_in_full,pause,play_arrow,refresh,remove,restart_alt,skip_next,skip_previous">
+
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="js/src/theme.js"></script>
 
     <!-- MathJax -->
     <script>
@@ -80,10 +83,13 @@
                             architecture
                         </span>
                     </button>
-                    <!-- Toggle full screen button -->
-                    <button id="trigonopoly-plot-toggle-fullscreen" class="plot-control round-button fullscreen" title="Fullscreen">
-                        <span id="trigonopoly-plot-toggle-fullscreen-icon" class="material-symbols-rounded">
-                            fullscreen
+                    <!-- Theme and full screen (js/src/theme.js) -->
+                    <button class="plot-control round-button view-theme" data-view="theme"></button>
+                    <button class="plot-control round-button view-full" data-view="full"></button>
+                    <!-- Expand the plot button -->
+                    <button id="trigonopoly-plot-toggle-fullscreen" class="plot-control round-button fullscreen" title="Expand the plot">
+                        <span id="trigonopoly-plot-toggle-fullscreen-icon" class="material-symbols-rounded grid-icon">
+                            open_in_full
                         </span>
                     </button>
                 </div>
