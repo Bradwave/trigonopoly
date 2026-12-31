@@ -958,7 +958,8 @@ input[type=number] {
 /* === Minimal-text harmonic slider panel enhancements === */
 
 div.vertical-options-panel-group.plot-sliders-panel.midsize {
-    width: min(440px, 95vw);
+    box-sizing: border-box;
+    width: min(470px, calc(100vw - 2 * var(--options-margin)));
 }
 
 .slider-toolbar {
@@ -1078,4 +1079,16 @@ div.plot-slider-freq-label.freq-ccw {
 .row-clear-btn.is-hidden {
     opacity: 0;
     pointer-events: none;
+}
+
+/* A finger that scrolls the page over a slider does not move it: view.js moves it for the sideways drags and the taps */
+@media (pointer: coarse) {
+    input[type="range"] {
+        pointer-events: none !important;
+    }
+
+    :has(> input[type="range"]),
+    :has(> input[type="range"]) > * {
+        touch-action: pan-y;
+    }
 }
