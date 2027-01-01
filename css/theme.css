@@ -9,8 +9,6 @@
     --plot-secondary-grid: #ffffff6e;
     --plot-path: #888888;
     --plot-path-active: #444444;
-    --plot-point: #000000;
-    --plot-aid: #666666;
 }
 
 :root[data-theme="dark"] {
@@ -34,8 +32,6 @@
     --plot-secondary-grid: #54667652;
     --plot-path: #87919a;
     --plot-path-active: #dfe4e8;
-    --plot-point: #ffffff;
-    --plot-aid: #a9b2b9;
 }
 
 [data-theme="dark"] button.glass-grey {

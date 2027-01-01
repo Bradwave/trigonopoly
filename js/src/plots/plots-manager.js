@@ -26,16 +26,20 @@ let plotsManager = new function () {
     /**
      * Colors that depend on the theme (css/theme.css).
      */
-    const themeColors = () => ({
-        clockwiseColor: getCssVariable("crimson-red"),
-        counterclockwiseColor: getCssVariable("accent"),
-        pathColor: getCssVariable("plot-path"),
-        pathActiveColor: getCssVariable("plot-path-active"),
-        backgroundColor: getCssVariable("plot-background"),
-        axisColor: getCssVariable("plot-grid"),
-        gridColor: getCssVariable("plot-grid"),
-        secondaryGridColor: getCssVariable("plot-secondary-grid")
-    });
+    const themeColors = () => {
+        let rootStyle = getComputedStyle(document.documentElement);
+        let plotGrid = rootStyle.getPropertyValue("--plot-grid").trim();
+        return {
+            clockwiseColor: rootStyle.getPropertyValue("--crimson-red").trim(),
+            counterclockwiseColor: rootStyle.getPropertyValue("--accent").trim(),
+            pathColor: rootStyle.getPropertyValue("--plot-path").trim(),
+            pathActiveColor: rootStyle.getPropertyValue("--plot-path-active").trim(),
+            backgroundColor: rootStyle.getPropertyValue("--plot-background").trim(),
+            axisColor: plotGrid,
+            gridColor: plotGrid,
+            secondaryGridColor: rootStyle.getPropertyValue("--plot-secondary-grid").trim()
+        };
+    };
 
     function init() {
         // Init plots here
